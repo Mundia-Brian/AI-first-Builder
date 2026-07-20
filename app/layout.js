@@ -13,10 +13,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning >
       <body>
-        <ConvexClientProvider>
-        <Provider>
-        {children}
-        </Provider>
+        <ConvexClientProvider convexUrl={process.env.NEXT_PUBLIC_CONVEX_URL}>
+          <Provider>
+            {children}
+          </Provider>
         </ConvexClientProvider>
         
       </body>

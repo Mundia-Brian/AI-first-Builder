@@ -3,14 +3,13 @@
 import React, { useMemo } from 'react';
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 
-const ConvexClientProvider = ({ children }) => {
+const ConvexClientProvider = ({ children, convexUrl }) => {
     const convex = useMemo(() => {
-        const url = process.env.NEXT_PUBLIC_CONVEX_URL;
-        if (!url) {
+        if (!convexUrl) {
             return null;
         }
-        return new ConvexReactClient(url);
-    }, []);
+        return new ConvexReactClient(convexUrl);
+    }, [convexUrl]);
 
     if (!convex) {
         return <>{children}</>;

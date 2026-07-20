@@ -76,8 +76,8 @@ cp .env.example .env.local
 Add your keys to `.env.local`:
 
 ```env
-OPENAI_API_KEY=sk-...
-NEXT_PUBLIC_CONVEX_URL=https://...
+OPENAI_API_KEY=YOUR_OPENAI_API_KEY
+NEXT_PUBLIC_CONVEX_URL=YOUR_CONVEX_URL
 ```
 
 ### Run
