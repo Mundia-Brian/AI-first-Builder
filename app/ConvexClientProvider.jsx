@@ -4,16 +4,7 @@ import React, { useMemo } from 'react';
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 
 const ConvexClientProvider = ({ children, convexUrl }) => {
-    const convex = useMemo(() => {
-        if (!convexUrl) {
-            return null;
-        }
-        return new ConvexReactClient(convexUrl);
-    }, [convexUrl]);
-
-    if (!convex) {
-        return <>{children}</>;
-    }
+    const convex = useMemo(() => new ConvexReactClient(convexUrl), [convexUrl]);
 
     return (
         <ConvexProvider client={convex}>

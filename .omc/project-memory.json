@@ -189,15 +189,21 @@
       "type": "file"
     },
     {
+      "path": "app/ConvexClientProvider.jsx",
+      "accessCount": 2,
+      "lastAccessed": 1784793561508,
+      "type": "file"
+    },
+    {
       "path": "configs/AiModel.jsx",
       "accessCount": 1,
       "lastAccessed": 1784792853300,
       "type": "file"
     },
     {
-      "path": "app/ConvexClientProvider.jsx",
+      "path": "app/layout.js",
       "accessCount": 1,
-      "lastAccessed": 1784793221522,
+      "lastAccessed": 1784793555526,
       "type": "file"
     }
   ],

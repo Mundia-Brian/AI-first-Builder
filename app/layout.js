@@ -10,10 +10,17 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
+  if (!convexUrl) {
+    throw new Error(
+      "NEXT_PUBLIC_CONVEX_URL is not set. Add it to .env.local for local dev, or to your host's environment variables (e.g. Vercel → Settings → Environment Variables) for deploys."
+    );
+  }
+
   return (
     <html lang="en" suppressHydrationWarning >
       <body>
-        <ConvexClientProvider convexUrl={process.env.NEXT_PUBLIC_CONVEX_URL}>
+        <ConvexClientProvider convexUrl={convexUrl}>
           <Provider>
             {children}
           </Provider>
