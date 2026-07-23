@@ -10,7 +10,6 @@ Use it to build websites — or as a foundation to create your own AI builder.
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
-[![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o-412991)](https://openai.com/)
 
 ---
 
@@ -27,6 +26,8 @@ AI-First-Builder is an open-source tool that generates complete React websites f
 **For Users:** Generate websites instantly without writing code.
 
 **For Developers:** Fork this repo and customize it to build your own AI-powered tools.
+
+> **Note:** AI generation is currently disabled in this codebase — the AI API routes return `503` and no external API key is used or required. To re-enable, restore the route handlers and `configs/AiModel.jsx` from git history and wire up a provider key.
 
 ---
 
@@ -56,7 +57,6 @@ AI-First-Builder is an open-source tool that generates complete React websites f
 ### Prerequisites
 
 - Node.js 18+
-- [OpenAI API Key](https://platform.openai.com/api-keys)
 - [Convex Account](https://convex.dev) (free)
 
 ### Installation
@@ -76,7 +76,6 @@ cp .env.example .env.local
 Add your keys to `.env.local`:
 
 ```env
-OPENAI_API_KEY=YOUR_OPENAI_API_KEY
 NEXT_PUBLIC_CONVEX_URL=YOUR_CONVEX_URL
 ```
 
@@ -137,16 +136,9 @@ Open **http://localhost:3000**
 
 This project is designed as a **starting point** for building custom AI tools. Here's how to customize it:
 
-### Swap AI Providers
+### Add an AI Provider
 
-Edit `configs/AiModel.jsx`:
-
-```javascript
-// Current: OpenAI
-import OpenAI from 'openai';
-
-// Switch to: Anthropic, Gemini, Groq, Ollama, etc.
-```
+AI generation is currently disabled (no provider, no key). To wire one up, restore `configs/AiModel.jsx` and the `app/api/*` route handlers from git history, then swap in any provider: Anthropic, OpenAI, Gemini, Groq, Ollama, etc.
 
 ### Customize Output
 
@@ -183,9 +175,6 @@ AI-First-Builder/
 │   ├── custom/             # ChatView, CodeView, Header, Hero
 │   └── ui/                 # Reusable components
 │
-├── configs/
-│   └── AiModel.jsx         # AI provider config (customize here)
-│
 ├── data/
 │   ├── Prompt.jsx          # Generation prompts (customize here)
 │   └── Lookup.jsx
@@ -217,7 +206,6 @@ AI-First-Builder/
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/SamTerces/AI-First-Builder)
 
 Set these environment variables:
-- `OPENAI_API_KEY`
 - `NEXT_PUBLIC_CONVEX_URL`
 
 ---
